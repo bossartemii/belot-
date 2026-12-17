@@ -19,11 +19,13 @@
 - [x] Run and verify TypeScript build and Vitest suite in CI.
 
 ## Phase 2 — Online multiplayer
-- [ ] Integrate boardgame.io as the authoritative turn/state layer.
-- [ ] Implement player-specific views so opponents' hands are never serialized to clients.
-- [ ] Add lobby, private room codes, seat assignment and team formation.
-- [ ] Add reconnect, turn deadlines and abandoned-player handling.
-- [ ] Add server-side validation for every action; never trust client legality checks.
+- [x] Authoritative WebSocket game server on top of the engine (`packages/server`; boardgame.io evaluated and not adopted, see `ARCHITECTURE.md`).
+- [x] Player-specific views so opponents' hands are never serialized to clients.
+- [x] Lobby, private room codes, seat assignment and team formation.
+- [x] Reconnect, turn deadlines and abandoned-player handling.
+- [x] Server-side validation for every action; never trust client legality checks.
+- [x] Cryptographic deck shuffle for online play.
+- [x] Minimal `/play` web client wired to the server.
 
 ## Phase 3 — Playable product
 - [ ] Card table, hand fan, play animations, sound toggles and accessibility.

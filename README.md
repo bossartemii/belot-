@@ -11,9 +11,10 @@ Open-source, mobile-first Bridge-Belot platform. This repository starts with a d
 - Belot/Rebelot, Fait / Chute / Atârnat with carried buffer, offensive and defensive Capot.
 - 501/1001 match wrapper.
 - Seeded full-game replays and property tests over hundreds of random deals; CI runs typecheck, tests and build.
-- Minimal responsive Svelte landing/client shell.
+- Authoritative WebSocket game server: private rooms with 6-character codes, seat choice and partnerships, per-seat views, server-side validation, crypto shuffle, turn timers, auto-play for absent players, reconnect by token, rate limiting.
+- Minimal `/play` web client to create/join a room and play.
 
-**Not yet implemented:** online multiplayer server, lobby and matchmaking, reconnect, persistent accounts, playable table UI, bots. See `docs/ROADMAP.md` (Phase 2 onward). The canonical Moldovan / Eastern European Bridge-Belot rules profile is documented in `belot.md`.
+**Not yet implemented:** polished card table UI and animations, rematch, chat, bots, persistent accounts and storage. See `docs/ROADMAP.md` (Phase 2 onward). The canonical Moldovan / Eastern European Bridge-Belot rules profile is documented in `belot.md`.
 
 ## Requirements
 
@@ -25,8 +26,15 @@ Open-source, mobile-first Bridge-Belot platform. This repository starts with a d
 ```bash
 corepack enable
 pnpm install
+pnpm server        # game server on :8787 (ws path /ws)
 pnpm --filter @belot/web dev --host 0.0.0.0
 ```
+
+Open `http://localhost:5173/play` in four browser windows. Configuration:
+
+- `PORT` — game server port (default 8787).
+- `ALLOWED_ORIGINS` — comma-separated browser origins allowed to connect (empty = any; set it in production).
+- `PUBLIC_GAME_SERVER_URL` — WebSocket URL used by the web client (default `ws(s)://<host>:8787/ws`).
 
 ## Verify
 
@@ -40,6 +48,7 @@ pnpm build
 
 - `apps/web` — SvelteKit client shell.
 - `packages/engine` — pure TypeScript rules domain; no UI or network dependencies.
+- `packages/server` — authoritative WebSocket game server.
 - `belot.md` — authoritative Moldovan / Eastern European Bridge-Belot rules profile.
 - `docs/ROADMAP.md` — staged delivery plan.
 - `docs/ARCHITECTURE.md` — trust boundaries and multiplayer design.
