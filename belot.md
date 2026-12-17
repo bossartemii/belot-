@@ -68,7 +68,7 @@ L'ordine naturale per riconoscere una sequenza è: 7, 8, 9, 10, J, Q, K, A.
 - Terț: 3 carte consecutive — 20 punti.
 - Cincizeci: 4 carte consecutive — 50 punti.
 - O sută: 5 o più carte consecutive — 100 punti.
-- A parità di lunghezza prevale la sequenza con la carta terminale più alta; a ulteriore parità prevale quella di atout.
+- A parità di lunghezza prevale la sequenza con la carta terminale più alta; a ulteriore parità prevale quella di atout. Se le sequenze migliori delle due squadre sono identiche e nessuna è di atout, non vale nessuna: gli annunci ordinari di entrambe le squadre vengono annullati (il Belot/Rebelot resta valido).
 
 ### Quartetti (*Careu*)
 - Quattro J: 200 punti.

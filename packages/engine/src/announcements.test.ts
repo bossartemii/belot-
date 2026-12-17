@@ -69,7 +69,7 @@ describe("filterValidAnnouncements", () => {
     expect(filterValidAnnouncements(items, trump).map(a => a.team)).toEqual([1]);
   });
 
-  it("cancels both teams on a perfect tie between plain sequences", () => {
+  it("belot.md §5: identical best plain sequences cancel both teams (none counts)", () => {
     const items = [ann("TERT", "Q", 0, "clubs"), ann("TERT", "Q", 1, "hearts")];
     expect(filterValidAnnouncements(items, trump)).toEqual([]);
   });
