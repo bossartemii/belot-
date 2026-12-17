@@ -127,12 +127,10 @@ export function createDeal(seed: number, dealer: Seat, suspendedPoints = 0, shuf
   const deck = shuffledDeck ? shuffledDeck.map(c => ({ ...c })) : shuffle(makeDeck(), seededRandom(seed));
   const hands = emptyHands();
   let cursor = 0;
-  for (let block = 0; block < 2; block++) {
-    const count = block === 0 ? 3 : 2;
-    for (let n = 0; n < count; n++) {
-      for (const seat of [nextSeat(dealer), nextSeat(nextSeat(dealer)), nextSeat(nextSeat(nextSeat(dealer))), dealer] as Seat[]) {
-        hands[seat].push(deck[cursor++]);
-      }
+  // belot.md §2: clockwise from the dealer's left, a packet of 3 to each player, then a packet of 2.
+  for (const packet of [3, 2]) {
+    for (const seat of [nextSeat(dealer), nextSeat(nextSeat(dealer)), nextSeat(nextSeat(nextSeat(dealer))), dealer] as Seat[]) {
+      for (let n = 0; n < packet; n++) hands[seat].push(deck[cursor++]);
     }
   }
   const upCard = deck[cursor++];

@@ -36,8 +36,9 @@ describe("server-injected shuffled decks", () => {
 
   it("deals from the injected deck instead of the seed", () => {
     const match = createMatch(100, 0, 501, { shuffledDeck: ordered });
-    // createDeal hands out one card per seat per pass, starting left of dealer 0: seat 1 gets 0, 4, 8, 12, 16.
-    expect(match.activeDeal.hands[1].map(c => c.id)).toEqual(["clubs-7", "clubs-J", "diamonds-7", "diamonds-J", "hearts-7"]);
+    // Packets of 3 then 2, starting left of dealer 0: seat 1 gets cards 0-2 then 12-13; card 20 is turned up.
+    expect(match.activeDeal.hands[1].map(c => c.id)).toEqual(["clubs-7", "clubs-8", "clubs-9", "diamonds-J", "diamonds-Q"]);
+    expect(match.activeDeal.hands[0].map(c => c.id)).toEqual(["diamonds-8", "diamonds-9", "diamonds-10", "hearts-9", "hearts-10"]);
     expect(match.activeDeal.upCard?.id).toBe("hearts-J");
   });
 
