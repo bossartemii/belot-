@@ -4,13 +4,16 @@ Open-source, mobile-first Bridge-Belot platform. This repository starts with a d
 
 ## Current MVP scope
 
-- 32-card deck (7–A, four suits), deterministic shuffle/deal when a seed is supplied.
-- Four seats, two partnerships (0+2 vs 1+3).
-- Legal-following checks: follow suit when possible; if void, trump when possible; overtrump when required by the selected classic profile.
-- Trick winner and card-point tally, including trump jack/nine values.
+- 32-card deck (7–A, four suits), deterministic shuffle/deal when a seed is supplied; provably-fair commit/reveal shuffle and dealer cut.
+- Four seats, two partnerships (0+2 vs 1+3); 3+2 deal, up-card, two-round trump auction, null deal and dealer rotation.
+- Legal-play checks: follow suit, cut, partner exception on plain leads, mandatory overtrump on trump leads.
+- Announcements (Terț, Cincizeci, O sută, Careu) with dominance resolution, second-trick reveal and sanitized per-player views.
+- Belot/Rebelot, Fait / Chute / Atârnat with carried buffer, offensive and defensive Capot.
+- 501/1001 match wrapper.
+- Seeded full-game replays and property tests over hundreds of random deals; CI runs typecheck, tests and build.
 - Minimal responsive Svelte landing/client shell.
 
-**Not yet implemented:** full auction/contract state machine, declarations (belote/rebelote and other announcements), complete match scoring/capot logic, persistent accounts, matchmaking, reconnect, production multiplayer server, bots. The canonical Moldovan / Eastern European Bridge-Belot rules profile is documented in `belot.md`; remaining edge-case decisions are listed there.
+**Not yet implemented:** online multiplayer server, lobby and matchmaking, reconnect, persistent accounts, playable table UI, bots. See `docs/ROADMAP.md` (Phase 2 onward). The canonical Moldovan / Eastern European Bridge-Belot rules profile is documented in `belot.md`.
 
 ## Requirements
 
@@ -25,10 +28,12 @@ pnpm install
 pnpm --filter @belot/web dev --host 0.0.0.0
 ```
 
-## Test rules core
+## Verify
 
 ```bash
+pnpm typecheck
 pnpm test
+pnpm build
 ```
 
 ## Workspace
