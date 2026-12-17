@@ -68,7 +68,7 @@ L'ordine naturale per riconoscere una sequenza è: 7, 8, 9, 10, J, Q, K, A.
 - Terț: 3 carte consecutive — 20 punti.
 - Cincizeci: 4 carte consecutive — 50 punti.
 - O sută: 5 o più carte consecutive — 100 punti.
-- A parità di lunghezza prevale la sequenza con la carta terminale più alta; a ulteriore parità prevale quella di atout.
+- A parità di lunghezza prevale la sequenza con la carta terminale più alta; a ulteriore parità prevale quella di atout. Se le sequenze migliori delle due squadre sono identiche e nessuna è di atout, non vale nessuna: gli annunci ordinari di entrambe le squadre vengono annullati (il Belot/Rebelot resta valido).
 
 ### Quartetti (*Careu*)
 - Quattro J: 200 punti.
@@ -136,15 +136,15 @@ Il punteggio finale e la chiusura della partita devono essere calcolati dal serv
 ## 9. Criteri di accettazione del motore
 
 Prima di dichiarare il motore conforme:
-- [ ] distribuzione 3+2, invito, licitazione e distribuzione finale 3;
-- [ ] mano nulla e rotazione del mazziere;
-- [ ] gerarchia e punti di ogni carta nei due contesti;
-- [ ] obbligo di seme, taglio, eccezione del compagno e surtaglio;
-- [ ] risoluzione degli annunci, inclusa priorità fra sequenze e quartetti;
-- [ ] Belot/Rebelot intoccabile;
-- [ ] successo, caduta, parità con punti appesi, capot;
-- [ ] soglie 501 e 1001;
-- [ ] test deterministici per ogni caso limite e partite complete simulate.
+- [x] distribuzione 3+2, invito, licitazione e distribuzione finale 3;
+- [x] mano nulla e rotazione del mazziere;
+- [x] gerarchia e punti di ogni carta nei due contesti;
+- [x] obbligo di seme, taglio, eccezione del compagno e surtaglio;
+- [x] risoluzione degli annunci, inclusa priorità fra sequenze e quartetti;
+- [x] Belot/Rebelot intoccabile;
+- [x] successo, caduta, parità con punti appesi, capot;
+- [x] soglie 501 e 1001;
+- [x] test deterministici per ogni caso limite e partite complete simulate.
 
 ## 10. Decisioni normative confermate
 

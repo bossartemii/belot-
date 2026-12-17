@@ -6,7 +6,16 @@
   "scripts": {
     "dev": "pnpm --filter @belot/web dev",
     "build": "pnpm -r build",
+    "typecheck": "pnpm --filter @belot/engine typecheck",
     "test": "pnpm --filter @belot/engine test"
   },
-  "devDependencies": { "typescript": "^5.7.3", "vitest": "^3.0.5" }
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
 }

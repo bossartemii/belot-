@@ -1,4 +1,5 @@
-import { createDeal, reduceDeal, type DealAction, type DealState, type Seat, type TeamId } from "./deal";
+import { createDeal, reduceDeal, type DealAction, type DealState, type TeamId } from "./deal";
+import type { Seat } from "./index";
 
 export type MatchTarget = 501 | 1001;
 export type MatchState = Readonly<{
