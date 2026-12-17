@@ -136,15 +136,15 @@ Il punteggio finale e la chiusura della partita devono essere calcolati dal serv
 ## 9. Criteri di accettazione del motore
 
 Prima di dichiarare il motore conforme:
-- [ ] distribuzione 3+2, invito, licitazione e distribuzione finale 3;
-- [ ] mano nulla e rotazione del mazziere;
-- [ ] gerarchia e punti di ogni carta nei due contesti;
-- [ ] obbligo di seme, taglio, eccezione del compagno e surtaglio;
-- [ ] risoluzione degli annunci, inclusa priorità fra sequenze e quartetti;
-- [ ] Belot/Rebelot intoccabile;
-- [ ] successo, caduta, parità con punti appesi, capot;
-- [ ] soglie 501 e 1001;
-- [ ] test deterministici per ogni caso limite e partite complete simulate.
+- [x] distribuzione 3+2, invito, licitazione e distribuzione finale 3;
+- [x] mano nulla e rotazione del mazziere;
+- [x] gerarchia e punti di ogni carta nei due contesti;
+- [x] obbligo di seme, taglio, eccezione del compagno e surtaglio;
+- [x] risoluzione degli annunci, inclusa priorità fra sequenze e quartetti;
+- [x] Belot/Rebelot intoccabile;
+- [x] successo, caduta, parità con punti appesi, capot;
+- [x] soglie 501 e 1001;
+- [x] test deterministici per ogni caso limite e partite complete simulate.
 
 ## 10. Decisioni normative confermate
 
