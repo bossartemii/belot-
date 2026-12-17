@@ -11,11 +11,15 @@ export type ClientEvents = {
 
 const STORAGE_KEY = "belot.session";
 
-export function defaultServerUrl(): string {
+/**
+ * WebSocket URL of the game server: PUBLIC_GAME_SERVER_URL at build time, or the local
+ * development server. Returns null on a deployed site with no server configured.
+ */
+export function defaultServerUrl(): string | null {
   const configured = import.meta.env.PUBLIC_GAME_SERVER_URL as string | undefined;
   if (configured) return configured;
-  const secure = location.protocol === "https:";
-  return `${secure ? "wss" : "ws"}://${location.hostname}:8787/ws`;
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || /^192\.168\.|^10\./.test(location.hostname);
+  return local ? `ws://${location.hostname}:8787/ws` : null;
 }
 
 export function savedSession(): Session | null {

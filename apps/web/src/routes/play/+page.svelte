@@ -18,10 +18,13 @@
   let chosen = $state<AnnouncementType[]>([]);
   let now = $state(Date.now());
   let client: GameClient | null = null;
+  let unconfigured = $state(false);
   let clock: ReturnType<typeof setInterval> | undefined;
 
   onMount(() => {
-    client = new GameClient(defaultServerUrl(), {
+    const url = defaultServerUrl();
+    if (!url) { unconfigured = true; return; }
+    client = new GameClient(url, {
       view: (v) => { view = v; message = ""; now = Date.now(); },
       joined: () => { message = ""; },
       left: () => { view = null; },
@@ -53,12 +56,17 @@
 <main>
   <header>
     <a href="/">BELOT</a>
-    <span class:off={!online}>{online ? "● online" : "● offline — riconnessione…"}</span>
+    {#if !unconfigured}<span class:off={!online}>{online ? "● online" : "● offline — riconnessione…"}</span>{/if}
   </header>
 
   {#if message}<p class="error" role="alert">{message}</p>{/if}
 
-  {#if !view}
+  {#if unconfigured}
+    <section class="notice">
+      <h2>Server di gioco non ancora attivo</h2>
+      <p>Il sito è online, ma il server delle partite non è ancora stato pubblicato. Torna presto.</p>
+    </section>
+  {:else if !view}
     <section class="lobby">
       <label>Nome <input bind:value={name} maxlength="20" autocomplete="nickname" /></label>
       <div class="row">
@@ -161,6 +169,7 @@
   header{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff20;padding-bottom:12px;margin-bottom:16px}
   header a{color:#d7b66d;font-weight:900;letter-spacing:.18em;text-decoration:none}
   header span{color:#7fd19b;font-size:12px} header .off{color:#e08a7a}
+  .notice{background:#13241d;padding:18px;border-radius:8px} .notice h2{margin:0 0 8px;color:#d7b66d;font-size:18px}
   .error{background:#5a1f1a;padding:10px;border-radius:6px}
   .lobby{display:grid;gap:14px;max-width:360px}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
