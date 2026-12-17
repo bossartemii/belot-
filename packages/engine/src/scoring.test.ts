@@ -29,7 +29,8 @@ function baseState(overrides: Partial<DealState> = {}): DealState {
     player: initial.currentPlayer,
     choice: "TAKE"
   });
-  return { ...dealt, ...overrides } as DealState;
+  // Fixtures are computed with spades as trump, independent of the seeded up-card.
+  return { ...dealt, trumpSuit: trump, ...overrides } as DealState;
 }
 
 function announcement(overrides: Partial<Announcement> & Pick<Announcement, "id" | "player" | "team" | "type" | "rank" | "points">): Announcement {
@@ -84,7 +85,7 @@ describe("Belot scoring engine — deterministic mathematical invariants", () =>
 
     const resolved = resolveDealScores(state);
     expect(resolved.roundScore?.outcome).toBe("CHUTE");
-    expect(resolved.roundScore?.team0).toBe(60);
+    expect(resolved.roundScore?.team0).toBe(80) // 60 card points + 20 validated Terț;
     expect(resolved.roundScore?.team1).toBe(102);
     expect(resolved.roundScore?.pointsAwardedToTeam0).toBe(0);
     expect(resolved.roundScore?.pointsAwardedToTeam1).toBe(232);
