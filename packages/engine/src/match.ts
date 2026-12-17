@@ -1,5 +1,8 @@
 import { createDeal, reduceDeal, type DealAction, type DealState, type TeamId } from "./deal";
-import type { Seat } from "./index";
+import type { Card, Seat } from "./index";
+
+/** Optional server-side randomness: the deck for any deal this call creates. */
+export type MatchOptions = Readonly<{ shuffledDeck?: readonly Card[] }>;
 
 export type MatchTarget = 501 | 1001;
 export type MatchState = Readonly<{
@@ -14,14 +17,14 @@ export type MatchState = Readonly<{
   lastResolvedDeal: DealState | null;
 }>;
 
-export function createMatch(seed: number, dealer: Seat, target: MatchTarget): MatchState {
+export function createMatch(seed: number, dealer: Seat, target: MatchTarget, options: MatchOptions = {}): MatchState {
   return {
     target,
     dealer,
     seed,
     teamScores: { 0: 0, 1: 0 },
     suspendedPoints: 0,
-    activeDeal: createDeal(seed, dealer),
+    activeDeal: createDeal(seed, dealer, 0, options.shuffledDeck),
     completedDeals: 0,
     winner: null,
     lastResolvedDeal: null
@@ -45,7 +48,7 @@ function winnerAtTarget(scores: Readonly<Record<TeamId, number>>, target: MatchT
  * the next deal is then created with the next dealer and the carried Atârnat buffer.
  * A redeal rotates the dealer but never changes scores or suspended points.
  */
-export function reduceMatch(state: MatchState, action: DealAction): MatchState {
+export function reduceMatch(state: MatchState, action: DealAction, options: MatchOptions = {}): MatchState {
   if (state.winner !== null) return state;
 
   const nextDeal = reduceDeal(state.activeDeal, action);
@@ -58,7 +61,7 @@ export function reduceMatch(state: MatchState, action: DealAction): MatchState {
       ...state,
       dealer,
       seed,
-      activeDeal: createDeal(seed, dealer, state.suspendedPoints),
+      activeDeal: createDeal(seed, dealer, state.suspendedPoints, options.shuffledDeck),
       completedDeals: state.completedDeals + 1,
       lastResolvedDeal: null
     };
@@ -93,7 +96,7 @@ export function reduceMatch(state: MatchState, action: DealAction): MatchState {
     seed,
     teamScores: scores,
     suspendedPoints: nextDeal.suspendedPoints,
-    activeDeal: createDeal(seed, dealer, nextDeal.suspendedPoints),
+    activeDeal: createDeal(seed, dealer, nextDeal.suspendedPoints, options.shuffledDeck),
     completedDeals: state.completedDeals + 1,
     lastResolvedDeal: nextDeal
   };

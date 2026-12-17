@@ -108,8 +108,23 @@ export function getPlayerView(state: DealState, player: Seat): PlayerDealView {
   };
 }
 
-export function createDeal(seed: number, dealer: Seat, suspendedPoints = 0): DealState {
-  const deck = shuffle(makeDeck(), seededRandom(seed));
+/** Throws unless `deck` is a permutation of the 32-card deck. */
+export function assertFullDeck(deck: readonly Card[]): void {
+  const expected = makeDeck().map(c => c.id).sort();
+  const actual = deck.map(c => c.id).sort();
+  if (actual.length !== expected.length || actual.some((id, i) => id !== expected[i])) {
+    throw new Error("A shuffled deck must contain each of the 32 cards exactly once");
+  }
+}
+
+/**
+ * Creates a deal. `seed` gives a reproducible shuffle for tests and replays; an online server must
+ * instead pass `shuffledDeck` from a cryptographic source, because a 32-bit seed can be brute-forced
+ * from a player's own cards.
+ */
+export function createDeal(seed: number, dealer: Seat, suspendedPoints = 0, shuffledDeck?: readonly Card[]): DealState {
+  if (shuffledDeck) assertFullDeck(shuffledDeck);
+  const deck = shuffledDeck ? shuffledDeck.map(c => ({ ...c })) : shuffle(makeDeck(), seededRandom(seed));
   const hands = emptyHands();
   let cursor = 0;
   for (let block = 0; block < 2; block++) {
