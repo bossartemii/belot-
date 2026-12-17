@@ -5,9 +5,10 @@
   "packageManager": "pnpm@10.0.0",
   "scripts": {
     "dev": "pnpm --filter @belot/web dev",
+    "server": "pnpm --filter @belot/server start",
     "build": "pnpm -r build",
-    "typecheck": "pnpm --filter @belot/engine typecheck",
-    "test": "pnpm --filter @belot/engine test"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test"
   },
   "devDependencies": {
     "typescript": "^5.7.3",
